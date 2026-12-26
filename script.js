@@ -209,62 +209,110 @@ document.getElementById("diary-input-date")
     });
 
 
-// 写真を選択したとき
-document.getElementById("photo-input").addEventListener(
-    "change", function(event) {
+    // 写真を選択したとき
+    document.getElementById("photo-input").addEventListener(
+        "change", function(event) {
 
-        const file = event.target.files[0];
+            const file = event.target.files[0];
 
-        if (!file) return;
+            if (!file) return;
 
-        const reader = new FileReader();
+            const reader = new FileReader();
 
-        reader.onload = function() {
+            reader.onload = function() {
 
-            editingPhoto = reader.result;
+                const image = new Image();
 
-            document.getElementById("preview-image").src =
-                editingPhoto;
+                image.onload = function() {
+
+                    const canvas = document.createElement("canvas");
+
+                    // 写真の最大サイズ
+                    const maxSize = 1200;
+
+                    let width = image.width;
+                    let height = image.height;
+
+                    // 大きすぎる写真を縮小
+                    if (width > maxSize || height > maxSize) {
+
+                        const ratio = Math.min(
+                            maxSize / width,
+                            maxSize / height
+                        );
+
+                        width *= ratio;
+                        height *= ratio;
+                    }
+
+                    canvas.width = width;
+                    canvas.height = height;
+
+                    const ctx = canvas.getContext("2d");
+
+                    ctx.drawImage(image, 0, 0, width, height);
+
+                    // JPEG形式で圧縮
+                    editingPhoto = canvas.toDataURL("image/jpeg", 0.7);
+
+                    document.getElementById("preview-image").src =
+                        editingPhoto;
+                };
+
+                image.src = reader.result;
+            };
+
+            reader.readAsDataURL(file);
+        }
+    );
+
+
+    // 日記を保存する
+    function saveDiary() {
+
+        const date =
+            document.getElementById("diary-input-date").value;
+
+        const text =
+            document.getElementById("diary-input-text").value;
+
+        if (!date) {
+            alert("日付を選択してください。");
+            return;
+        }
+
+        if (!text.trim() && !editingPhoto) {
+            alert("日記か写真を入力してください。");
+            return;
+        }
+
+        // 元のデータを残しておく
+        const previousDiaries = JSON.stringify(diaries);
+
+        diaries[date] = {
+            text: text,
+            photo: editingPhoto
         };
 
-        reader.readAsDataURL(file);
+        try {
+
+            // ブラウザに保存
+            localStorage.setItem("diaries", JSON.stringify(diaries));
+
+            selectedDate = date;
+
+            alert("日記を保存しました！");
+
+            showPage("diary");
+
+        } catch (error) {
+
+            // 保存に失敗したら元に戻す
+            diaries = JSON.parse(previousDiaries);
+
+            alert("保存できませんでした。写真のサイズを小さくして、もう一度試してください。");
+        }
     }
-);
-
-
-// 日記を保存する
-function saveDiary() {
-
-    const date =
-        document.getElementById("diary-input-date").value;
-
-    const text =
-        document.getElementById("diary-input-text").value;
-
-    if (!date) {
-        alert("日付を選択してください。");
-        return;
-    }
-
-    if (!text.trim() && !editingPhoto) {
-        alert("日記か写真を入力してください。");
-        return;
-    }
-
-    diaries[date] = {
-        text: text,
-        photo: editingPhoto
-    };
-
-    // ブラウザに保存
-    localStorage.setItem("diaries", JSON.stringify(diaries));
-
-    selectedDate = date;
-
-    alert("日記を保存しました！");
-
-    showPage("diary");
-}
 
 
 // 日記を表示する
