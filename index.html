@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>気まぐれ日記</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- 共通ヘッダー -->
+    <header>
+      <h1>気まぐれ日記</h1>
+      <button id="header-search-button"
+              onclick="showPage('search')">⌕</button>
+    </header>
+
+    <!-- ① ホーム画面 -->
+    <main id="home" class="page">
+
+      <section class="main-visual">
+          <img src="images/title.jpeg"
+                alt="">
+      </section>
+
+      <!-- ホーム画面のアイコン -->
+      <div class="home-tools">
+
+          <button class="tool-button" onclick="showPage('calendar')">
+              <img src="images/karender.png" alt="カレンダー">
+              <span class="tool-label">カレンダー</span>
+              <span class="tool-description">日付から日記を探す</span>
+          </button>
+
+          <button class="tool-button" onclick="showPage('photos')">
+              <img src="images/camera.png" alt="写真一覧">
+              <span class="tool-label">写真</span>
+              <span class="tool-description">思い出の写真を見る</span>
+          </button>
+
+          <button class="tool-button" onclick="openNewDiary()">
+              <img src="images/pen.png" alt="日記を書く">
+              <span class="tool-label">日記</span>
+              <span class="tool-description">今日の出来事を綴る</span>
+          </button>
+
+      </div>
+
+        <div class="home-content">
+
+            <!-- カレンダー -->
+            <section class="calendar-preview">
+                <h2>Calendar</h2>
+                <div id="home-calendar"></div>
+                <button class="text-button" onclick="showPage('calendar')">
+                    カレンダーを見る
+                </button>
+            </section>
+
+            <!-- My Diary -->
+            <section class="my-diary">
+                <h2>My Diary</h2>
+                <div class="lock">
+                    <img src="images/key.png" alt="">
+                </div>
+                <p>自分だけの日記を残そう。</p>
+                <button class="text-button" onclick="showPage('diary')">
+                    日記を見る
+                </button>
+            </section>
+
+        </div>
+
+
+
+    </main>
+
+
+    <!-- ② カレンダー画面 -->
+    <main id="calendar" class="page hidden">
+
+        <h2>Calendar</h2>
+
+        <section class="calendar-box">
+
+            <div class="month-control">
+                <button onclick="changeMonth(-1)">◀</button>
+                <h3 id="month-title"></h3>
+                <button onclick="changeMonth(1)">▶</button>
+            </div>
+
+            <div id="calendar-grid" class="calendar-grid"></div>
+
+        </section>
+
+        <button class="text-button" onclick="showPage('home')">
+            ホームに戻る
+        </button>
+
+    </main>
+
+
+    <!-- ③ My Diary画面 -->
+    <main id="diary" class="page hidden">
+
+        <h2>My Diary</h2>
+
+        <div class="diary-tools">
+
+    <!-- カレンダー -->
+    <button class="tool-button" onclick="showPage('calendar')">
+        <img src="images/karender.png" alt="カレンダー">
+    </button>
+
+    <!-- 写真一覧 -->
+    <button class="tool-button" onclick="showPage('photos')">
+        <img src="images/camera.png" alt="写真一覧">
+    </button>
+
+    <!-- 日記を書く -->
+    <button class="tool-button" onclick="openNewDiary()">
+        <img src="images/pen.png" alt="日記を書く">
+    </button>
+
+</div>
+
+        <div class="diary-heading">
+            <h3 id="diary-date">日記を選択してください</h3>
+        </div>
+
+        <div class="diary-book">
+
+
+
+            <div class="diary-photo">
+                <img id="display-photo" src="" alt="日記の写真">
+                <p id="photo-message">写真はまだありません</p>
+            </div>
+
+            <div class="diary-text">
+                <h3>本日の日記</h3>
+                <p id="display-text">日記を選択するとここに表示されます。</p>
+
+                <button id="create-diary-button"
+                        onclick="openNewDiary(selectedDate || formatDate(new Date()))">
+                    ＋ この日記を書く
+                </button>
+
+
+            </div>
+
+        </div>
+        <!-- 前の日・次の日へ移動 -->
+
+        <div class="diary-navigation">
+            <button onclick="changeDiaryDate(-1)">◀ 前の日</button>
+            <button onclick="changeDiaryDate(1)">次の日 ▶</button>
+        </div>
+
+        <div class="diary-actions">
+            <button id="edit-button" onclick="editDiary()">日記・写真を編集する</button>
+            <button onclick="showPage('home')">ホームに戻る</button>
+        </div>
+
+
+    </main>
+
+
+    <!-- ④ 日記の作成・編集画面 -->
+    <main id="editor" class="page hidden">
+
+        <h2>Diary</h2>
+
+        <div class="editor-layout">
+
+            <section class="editor-left">
+
+                <h3>日付</h3>
+                <input type="date" id="diary-input-date">
+
+                <h3>写真</h3>
+                <input type="file" id="photo-input" accept="image/*">
+
+                <div class="photo-preview">
+                    <img id="preview-image" src="" alt="写真プレビュー">
+                </div>
+
+            </section>
+
+            <section class="editor-right">
+
+                <h3>今日の日記</h3>
+                <textarea id="diary-input-text"
+                    placeholder="今日あったこと、感じたことを書いてみよう。"></textarea>
+
+
+                <div class="editor-buttons">
+                    <button type="button" class="save-button" onclick="saveDiary()">保存</button>
+                    <button type="button" class="cancel-button" onclick="showPage('diary')">キャンセル</button>
+                </div>
+                <div class="editor-home">
+                    <button class="text-button" onclick="showPage('home')">
+                        ホームに戻る
+                    </button>
+                </div>
+
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- ⑤検索画面 -->
+    <main id="search" class="page hidden">
+
+        <h2>Search</h2>
+
+        <div class="search-box">
+            <input type="text" id="search-input"
+                placeholder="日記を検索する">
+            <button onclick="searchDiary()">⌕</button>
+        </div>
+
+        <div id="search-results"></div>
+
+        <button class="text-button" onclick="showPage('home')">
+            ホームに戻る
+        </button>
+
+    </main>
+
+    <!-- ⑥ 写真一覧画面 -->
+    <main id="photos" class="page hidden">
+
+        <h2>Photo Memories</h2>
+
+        <button class="text-button" onclick="startSlideshow()">
+            思い出を振り返る
+        </button>
+
+
+        <div id="photo-gallery" class="photo-gallery"></div>
+
+        <!-- 写真を拡大表示する画面 -->
+        <div id="photo-modal" class="photo-modal hidden"
+            onclick="closePhotoModal()">
+
+            <button class="photo-modal-close"
+                onclick="event.stopPropagation(); closePhotoModal()">
+                ×
+            </button>
+
+            <img id="modal-photo" src="" alt="拡大した写真"
+                onclick="event.stopPropagation()">
+
+        </div>
+
+        <!-- スライドショー画面 -->
+        <div id="slideshow" class="slideshow hidden">
+
+            <button onclick="closeSlideshow()">閉じる</button>
+
+            <div class="slideshow-content">
+
+                <img id="slideshow-image" src="" alt="思い出の写真">
+
+                <p id="slideshow-date"></p>
+
+            </div>
+
+            <div class="slideshow-controls">
+
+                <button onclick="previousPhoto()">◀</button>
+
+                <button id="slideshow-play-button"
+                        onclick="toggleSlideshow()">
+                    一時停止
+                </button>
+
+                <button onclick="nextPhoto()">▶</button>
+
+            </div>
+
+          </div> <!-- スライドショーの閉じタグ -->
+
+          <button class="text-button" onclick="showPage('home')">
+              ホームに戻る
+          </button>
+
+      </main>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>

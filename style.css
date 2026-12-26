@@ -1,0 +1,805 @@
+/* 全体の設定 */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px;
+    background-color: #F1EAD9;
+    color: #403A32;
+    font-family: "Klee One", sans-serif;
+}
+
+/* ヘッダー */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto 30px;
+}
+
+header h1 {
+    font-size: 30px;
+    font-weight: normal;
+}
+
+button {
+    background-color: #eee9d9;
+    border: 1px solid #777264;
+    border-radius: 20px;
+    padding: 10px 20px;
+    cursor: pointer;
+    color: #39372f;
+}
+
+button:hover {
+    background-color: #e3dcc8;
+}
+
+/* 各画面の共通設定 */
+.page {
+    max-width: 1100px;
+    min-height: 700px;
+    margin: auto;
+    padding: 35px;
+    border: 1px solid #777264;
+    background-color: #fbfaef;
+    border-radius: 8px;
+}
+
+.hidden {
+    display: none;
+}
+
+.page > h2 {
+    text-align: center;
+    font-size: 28px;
+    font-weight: normal;
+    margin-bottom: 40px;
+}
+
+/* ホーム画面 */
+.main-visual {
+    width: 100%;
+    max-width: 900px;
+    height: 160px;
+    margin: 0 auto 35px;
+    border: 1px solid #777264;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.main-visual img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+
+.home-content {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.calendar-preview,
+.my-diary {
+    flex: 1;
+    min-height: 270px;
+    border: 1px solid #777264;
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+}
+
+.calendar-preview h2,
+.my-diary h2 {
+    font-weight: normal;
+}
+
+.lock {
+    font-size: 45px;
+    margin: 35px;
+}
+
+.write-button {
+    display: block;
+    margin: 35px auto;
+    padding: 15px 40px;
+    font-size: 16px;
+}
+
+/* カレンダー画面 */
+.calendar-box {
+    max-width: 750px;
+    margin: auto;
+    border: 1px solid #777264;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+.month-control {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.month-control h3 {
+    font-size: 25px;
+    font-weight: normal;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+    text-align: center;
+}
+
+.calendar-grid div {
+    padding: 15px 5px;
+}
+
+.calendar-grid button {
+    width: 100%;
+    padding: 12px 0;
+    border: none;
+    background: transparent;
+}
+
+.calendar-grid button.has-diary {
+    background-color: #eadbc5;
+    border-radius: 50%;
+}
+
+.calendar-grid button.selected {
+    outline: 2px solid #a88b68;
+}
+
+/* 日記閲覧画面 */
+.diary-tools {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 25px;
+}
+
+.diary-heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.diary-heading h3 {
+    font-weight: normal;
+}
+
+/* 開いた本全体 */
+.diary-book {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: 900px;
+    min-height: 430px;
+    margin: 30px auto;
+    background-color: #F5EBD7;
+    border: 2px solid #B9A789;
+    border-radius: 8px;
+    box-shadow: 5px 7px 15px rgba(70, 55, 35, 0.2);
+    overflow: hidden;
+}
+
+/* 左ページ */
+.diary-photo {
+    position: relative;
+    padding: 35px;
+    background-color: #FFFCF2;
+    border-right: 1px solid #D4C6AC;
+    box-shadow: inset -8px 0 12px rgba(90, 70, 45, 0.06);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 写真 */
+.diary-photo img {
+    max-width: 100%;
+    max-height: 280px;
+    object-fit: contain;
+    border: 5px solid white;
+    box-shadow: 2px 3px 7px rgba(0, 0, 0, 0.15);
+    transform: rotate(-2deg);
+}
+
+/* 右ページ */
+.diary-text {
+    padding: 35px;
+    background-color: #FFFCF2;
+    box-shadow: inset 8px 0 12px rgba(90, 70, 45, 0.06);
+}
+
+/* 日記のタイトル */
+.diary-text h3 {
+    font-weight: normal;
+    color: #65523D;
+    border-bottom: 1px solid #CFC0A5;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+}
+
+/* 日記の文章 */
+.diary-text p {
+    white-space: pre-wrap;
+    line-height: 2.2;
+    color: #403A32;
+}
+
+
+/* 日記編集画面 */
+.editor-layout {
+    display: flex;
+    gap: 30px;
+}
+
+.editor-left,
+.editor-right {
+    flex: 1;
+}
+
+.editor-left h3,
+.editor-right h3 {
+    font-weight: normal;
+}
+
+input,
+textarea {
+    padding: 12px;
+    border: 1px solid #aaa18f;
+    border-radius: 5px;
+    background-color: #fffef8;
+    font-size: 15px;
+    max-width: 100%;
+}
+
+.photo-preview {
+    margin-top: 20px;
+    min-height: 200px;
+}
+
+.photo-preview img {
+    max-width: 100%;
+    max-height: 250px;
+    object-fit: contain;
+}
+
+#diary-input-text {
+    width: 100%;
+    height: 350px;
+    resize: vertical;
+    line-height: 1.8;
+}
+
+.editor-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+/* 検索画面 */
+.search-box {
+    display: flex;
+    max-width: 700px;
+    margin: 100px auto;
+    border: 1px solid #777264;
+    border-radius: 30px;
+    padding: 8px 15px;
+}
+
+.search-box input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+}
+
+#search-results {
+    max-width: 700px;
+    margin: auto;
+}
+
+.search-result {
+    padding: 20px;
+    margin-bottom: 15px;
+    border: 1px solid #aaa18f;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.search-result:hover {
+    background-color: #f0eddf;
+}
+
+/* スマートフォン対応 */
+@media (max-width: 650px) {
+    body {
+        padding: 12px;
+    }
+
+    .page {
+        padding: 20px;
+    }
+
+.home-content,
+.editor-layout {
+    flex-direction: column;
+}
+
+.diary-book {
+    grid-template-columns: 1fr;
+}
+
+    .illustration {
+        font-size: 40px;
+    }
+}
+
+#create-diary-button {
+    background: none;
+    border: none;
+    padding: 5px 0;
+    font-size: 13px;
+    color: #777264;
+    cursor: pointer;
+}
+
+#create-diary-button:hover {
+    text-decoration: underline;
+    background: none;
+}
+
+.lock img {
+    width: 100px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+/* My Diaryのアイコン */
+.diary-tools {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+}
+
+.tool-button {
+    background: none;
+    border: none;
+    padding: 5px;
+    cursor: pointer;
+}
+
+.tool-button img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+    display: block;
+}
+
+.tool-button:hover {
+    background: none;
+    opacity: 0.7;
+}
+/* ホーム画面のアイコン */
+.home-tools {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 35px;
+    margin: 25px auto 35px;
+}
+
+/* 写真一覧画面 */
+.photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 25px;
+    margin: 30px 0;
+}
+
+/* 写真と日付 */
+.photo-memory {
+    text-align: center;
+}
+
+/* 写真 */
+.photo-memory img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+}
+
+/* 日付 */
+.photo-memory p {
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+/* スライドショー画面 */
+.slideshow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #f8f7ec;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+}
+
+/* 閉じるボタン */
+.slideshow > button {
+    position: absolute;
+    top: 25px;
+    right: 30px;
+}
+
+/* 写真と日付 */
+.slideshow-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 75%;
+}
+
+/* スライドショーの写真 */
+.slideshow-content img {
+    max-width: 85%;
+    max-height: 85%;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+/* 日付 */
+#slideshow-date {
+    margin-top: 20px;
+    font-size: 18px;
+    color: #777264;
+}
+
+/* 操作ボタン */
+.slideshow-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin-top: 15px;
+}
+
+.slideshow-controls button {
+    min-width: 90px;
+}
+
+/* スライドショーを閉じているときは非表示 */
+.slideshow.hidden {
+    display: none;
+}
+/* ノートのような背景 */
+body {
+    background-color: #F1EAD9;
+    background-image:
+        repeating-linear-gradient(
+            to bottom,
+            transparent 0px,
+            transparent 31px,
+            rgba(111, 153, 169, 0.18) 32px,
+            transparent 33px
+        );
+}
+
+/* 紙のようなページ */
+.page {
+    background-color: #FFFCF4;
+    padding: 45px;
+    box-shadow: 2px 3px 10px rgba(80, 65, 45, 0.08);
+}
+/* メイン画像をノートに貼ったようにする */
+.main-visual {
+    position: relative;
+    margin: 30px auto 45px;
+}
+
+/* カレンダー・日記カードを紙らしくする */
+.calendar-preview,
+.my-diary {
+    position: relative;
+    background-color: #FFFCF4;
+    border: 1px solid #D8CEBC;
+    padding: 30px;
+    box-shadow: 2px 3px 8px rgba(80, 65, 45, 0.08);
+}
+/* My Diaryを本の表紙のようにする */
+.my-diary {
+    position: relative;
+    background-color: #E2D2B5;
+    border: 2px solid #A99575;
+    border-radius: 5px 12px 12px 5px;
+    padding: 35px 30px;
+    box-shadow:
+        4px 4px 0 #C5B18F,
+        8px 9px 14px rgba(80, 65, 45, 0.2);
+    overflow: hidden;
+}
+
+/* 本の背表紙 */
+.my-diary::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 13px;
+    width: 6px;
+    height: 100%;
+    background-color: rgba(115, 91, 60, 0.25);
+}
+
+/* タイトル */
+.my-diary h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #51412F;
+}
+
+/* カレンダーにマスキングテープ */
+.calendar-preview {
+    position: relative;
+}
+
+.calendar-preview::before {
+    content: "";
+    position: absolute;
+    top: -9px;
+    left: 40%;
+    width: 75px;
+    height: 22px;
+    background-color: rgba(166, 195, 190, 0.85);
+    transform: rotate(-4deg);
+    z-index: 2;
+}
+/* 日記のページめくりボタン */
+.diary-navigation {
+    display: flex;
+    justify-content: space-between;
+    max-width: 900px;
+    margin: 20px auto;
+}
+
+
+.diary-navigation button {
+    background: none;
+    border: none;
+    border-radius: 0;
+    color: #77664F;
+    padding: 10px 5px;
+    font-family: "Klee One", sans-serif;
+    font-size: 15px;
+}
+
+.diary-navigation button:hover {
+    background: none;
+    color: #A88B68;
+    text-decoration: underline;
+}
+
+
+/* 日記の下にある操作ボタン */
+
+.diary-actions {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin: 25px auto;
+}
+
+
+.diary-actions button {
+    padding: 10px 5px;
+    background: none;
+    border: none;
+    border-radius: 0;
+    color: #77664F;
+    font-family: "Klee One", sans-serif;
+    font-size: 15px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.diary-actions button:hover {
+    background: none;
+    color: #A88B68;
+    text-decoration: underline;
+}
+
+/* 編集画面のボタン */
+.editor-buttons button {
+    font-family: "Klee One", sans-serif;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+/* 保存ボタンだけ四角くする */
+.editor-buttons .save-button {
+    background-color: #E2D2B5;
+    border: 1px solid #A99575;
+    border-radius: 4px;
+    padding: 11px 30px;
+    color: #51412F;
+    box-shadow: 2px 3px 5px rgba(80, 65, 45, 0.12);
+}
+
+/* 保存ボタンのホバー */
+.editor-buttons .save-button:hover {
+    background-color: #D5C3A3;
+}
+
+/* キャンセルは文字だけ */
+.editor-buttons .cancel-button {
+    background: none;
+    border: none;
+    padding: 10px 5px;
+    color: #77664F;
+}
+
+/* キャンセルのホバー */
+.editor-buttons .cancel-button:hover {
+    background: none;
+    color: #A88B68;
+    text-decoration: underline;
+}
+
+/* ホーム画面のアイコンと説明 */
+.home-tools {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 55px;
+    margin: 25px auto 35px;
+}
+
+/* アイコンのボタン */
+.home-tools .tool-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    background: none;
+    border: none;
+    border-radius: 0;
+    padding: 8px;
+    color: #77664F;
+    font-family: "Klee One", sans-serif;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+/* アイコン */
+.home-tools .tool-button img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+    transition: 0.2s;
+}
+
+/* アイコンの名前 */
+.tool-label {
+    font-size: 15px;
+}
+
+/* 操作内容 */
+.tool-description {
+    font-size: 12px;
+    color: #8B806F;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 4px;
+    transition: 0.2s;
+}
+
+/* カーソルを合わせたとき */
+.home-tools .tool-button:hover {
+    background: none;
+    color: #A88B68;
+}
+
+.home-tools .tool-button:hover img {
+    transform: translateY(-3px);
+}
+
+.home-tools .tool-button:hover .tool-description {
+    color: #A88B68;
+    text-decoration-color: #A88B68;
+}
+
+/* 共通の文字だけのボタン */
+.text-button {
+    background: none;
+    border: none;
+    border-radius: 0;
+    padding: 10px 5px;
+    color: #77664F;
+    font-family: "Klee One", sans-serif;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+/* カーソルを合わせたとき */
+.text-button:hover {
+    background: none;
+    color: #A88B68;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* 編集画面のホームに戻る */
+.editor-home {
+    text-align: left;
+    margin-top: 15px;
+}
+
+/* 写真の拡大表示 */
+.photo-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(35, 30, 25, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 30px;
+}
+
+/* 拡大した写真 */
+.photo-modal img {
+    max-width: 85%;
+    max-height: 85vh;
+    object-fit: contain;
+    border: 8px solid #FFFCF4;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* 閉じるボタン */
+.photo-modal-close {
+    position: absolute;
+    top: 25px;
+    right: 35px;
+    background: none;
+    border: none;
+    color: #FFFCF4;
+    font-size: 35px;
+    cursor: pointer;
+}
+
+.photo-modal-close:hover {
+    background: none;
+    color: #E2D2B5;
+}
+
+/* 拡大画面は最初は非表示にする */
+.photo-modal.hidden {
+    display: none;
+}
